@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Manu Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7b3b2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Manu Planner">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Family Lifestyle Planner</p>
+      <h1>Manu Planner</h1>
+    </div>
+    <button id="saveBtn" class="primary">Save</button>
+  </header>
+
+  <nav class="tabs" aria-label="App sections">
+    <button data-tab="today" class="active">Today</button>
+    <button data-tab="meals">Meals</button>
+    <button data-tab="grocery">Grocery</button>
+    <button data-tab="budget">Budget</button>
+    <button data-tab="recipes">Recipes</button>
+    <button data-tab="progress">Progress</button>
+  </nav>
+
+  <main>
+    <section id="today" class="panel active">
+      <h2>Today</h2>
+      <div class="card">
+        <label>Date <input id="todayDate" type="date"></label>
+        <label>Breakfast <input data-save="today.breakfast" placeholder="Greek yogurt oats"></label>
+        <label>Lunch + Dinner <input data-save="today.mainMeal" placeholder="Chicken keema bowl"></label>
+        <label>Snack <input data-save="today.snack" placeholder="Skyr + fruit"></label>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Daily checklist</h3>
+          <label class="check"><input type="checkbox" data-save="today.water"> 2.5 L water</label>
+          <label class="check"><input type="checkbox" data-save="today.steps"> Walk / steps</label>
+          <label class="check"><input type="checkbox" data-save="today.workout"> Workout</label>
+          <label class="check"><input type="checkbox" data-save="today.prep"> Prep tomorrow</label>
+        </div>
+        <div class="card">
+          <h3>Notes</h3>
+          <textarea data-save="today.notes" placeholder="Energy, hunger, leftovers, anything useful..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="meals" class="panel">
+      <h2>4-week meal rotation</h2>
+      <p class="muted">Edit anything. Your changes save on this device.</p>
+      <div id="mealWeeks" class="week-list"></div>
+    </section>
+
+    <section id="grocery" class="panel">
+      <h2>Saturday grocery checklist</h2>
+      <div class="actions">
+        <button id="clearGrocery">Uncheck all</button>
+        <button id="copyGrocery">Copy list</button>
+      </div>
+      <div id="groceryList" class="grocery"></div>
+    </section>
+
+    <section id="budget" class="panel">
+      <h2>Monthly budget tracker</h2>
+      <div class="card">
+        <label>Monthly budget (€) <input data-save="budget.total" type="number" value="800"></label>
+        <label>Food spent (€) <input data-save="budget.food" type="number" value="0"></label>
+        <label>Household spent (€) <input data-save="budget.household" type="number" value="0"></label>
+        <label>Flex / other spent (€) <input data-save="budget.flex" type="number" value="0"></label>
+        <div class="budget-output">
+          <div class="bar"><span id="budgetBar"></span></div>
+          <p id="budgetText"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recipes" class="panel">
+      <h2>Recipe cards</h2>
+      <div id="recipeCards" class="recipe-list"></div>
+    </section>
+
+    <section id="progress" class="panel">
+      <h2>Progress tracker</h2>
+      <div class="card">
+        <label>Current weight (kg) <input data-save="progress.weight" type="number" step="0.1" placeholder="63.0"></label>
+        <label>Waist (cm) <input data-save="progress.waist" type="number" step="0.1"></label>
+        <label>Weekly average weight (kg) <input data-save="progress.weeklyAverage" type="number" step="0.1"></label>
+        <label>Reflection <textarea data-save="progress.notes" placeholder="What worked this week?"></textarea></label>
+      </div>
+      <div class="card">
+        <h3>Backup / restore</h3>
+        <p class="muted">Use Export before changing phones or clearing Safari data.</p>
+        <button id="exportData">Export backup</button>
+        <label class="file-label">Import backup <input id="importData" type="file" accept="application/json"></label>
+        <button id="resetApp" class="danger">Reset app data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local-first starter app. Data is saved in this browser on this device.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
